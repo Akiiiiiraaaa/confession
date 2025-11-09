@@ -1,0 +1,28 @@
+package snippet;
+
+public class Snippet {
+const message = `ion even know how to begin this without sounding utterly vulnerable, but i suppose that's the essence of honesty-the surrender of composure\ni have been carrying these sentiments for quite some time now, trying to compress them into silence, convincing myself that indifference would shield me.\nyet, the truth has a way of unraveling through the smallest cracks, and here i am, baring what i have so carefully concealed\nthe truth is, i've come to feel something far deeper than I intended.\nit is not fleeting, nor shallow - it is a quiet, persistent affection that lingers even when i try to deny it. you have unknowingly taken space in my thoughts, and i have grown to care for you in ways i can no longer rationalize away\nso here i stand, unguarded and honest\ni like you, more than i probably should\nand more than i can contain in silence any longer.`;
+	
+	function showLetter() {
+	  document.getElementById("introText").style.opacity = 0;
+	  document.querySelector(".btn").style.display = "none";
+	
+	  setTimeout(() => {
+	    const letterBox = document.getElementById("letterBox");
+	    const typedText = document.getElementById("typedText");
+	    letterBox.style.display = "block";
+	    let i = 0;
+	
+	    function typeWriter() {
+	      if (i < message.length) {
+	        typedText.innerHTML += message.charAt(i);
+	        i++;
+	        setTimeout(typeWriter, 30);
+	      }
+	    }
+	
+	    typeWriter();
+	  }, 600);
+	}
+}
+
